@@ -1,0 +1,902 @@
+<!DOCTYPE html><!DOCTYPE html>
+
+<html lang="en"><html lang="en">
+
+<head><head>
+
+    <meta charset="UTF-8">    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Calculator - CODE</title>    <title>Student Calculator - CODE</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>    <style>
+
+        @keyframes gradient {        @keyframes gradient {
+
+            0% { background-position: 0% 50%; }            0% { background-position: 0% 50%; }
+
+            50% { background-position: 100% 50%; }            50% { background-position: 100% 50%; }
+
+            100% { background-position: 0% 50%; }            100% { background-position: 0% 50%; }
+
+        }        }
+
+                
+
+        .animated-bg {        .animated-bg {
+
+            background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #4facfe);            background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #4facfe);
+
+            background-size: 400% 400%;            background-size: 400% 400%;
+
+            animation: gradient 15s ease infinite;            animation: gradient 15s ease infinite;
+
+        }        }
+
+                
+
+        .glass-effect {        .glass-effect {
+
+            background: rgba(255, 255, 255, 0.25);            background: rgba(255, 255, 255, 0.25);
+
+            backdrop-filter: blur(10px);            backdrop-filter: blur(10px);
+
+            border: 1px solid rgba(255, 255, 255, 0.3);            border: 1px solid rgba(255, 255, 255, 0.3);
+
+        }        }
+
+                
+
+        .button-ripple {        .button-ripple {
+
+            position: relative;            position: relative;
+
+            overflow: hidden;            overflow: hidden;
+
+        }        }
+
+                
+
+        .button-ripple:active::after {        .button-ripple:active::after {
+
+            content: '';            content: '';
+
+            position: absolute;            position: absolute;
+
+            top: 50%;            top: 50%;
+
+            left: 50%;            left: 50%;
+
+            width: 0;            width: 0;
+
+            height: 0;            height: 0;
+
+            border-radius: 50%;            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.5);            background: rgba(255, 255, 255, 0.5);
+
+            transform: translate(-50%, -50%);            transform: translate(-50%, -50%);
+
+            animation: ripple 0.6s ease-out;            animation: ripple 0.6s ease-out;
+
+        }        }
+
+                
+
+        @keyframes ripple {        @keyframes ripple {
+
+            to {            to {
+
+                width: 200px;                width: 200px;
+
+                height: 200px;                height: 200px;
+
+                opacity: 0;                opacity: 0;
+
+            }            }
+
+        }        }
+
+                
+
+        @keyframes slideIn {        @keyframes slideIn {
+
+            from {            from {
+
+                opacity: 0;                opacity: 0;
+
+                transform: translateY(30px) scale(0.9);                transform: translateY(30px) scale(0.9);
+
+            }            }
+
+            to {            to {
+
+                opacity: 1;                opacity: 1;
+
+                transform: translateY(0) scale(1);                transform: translateY(0) scale(1);
+
+            }            }
+
+        }        }
+
+                
+
+        .slide-in {        .slide-in {
+
+            animation: slideIn 0.5s ease-out;            animation: slideIn 0.5s ease-out;
+
+        }        }
+
+    </style>    </style>
+
+</head></head>
+
+<body class="animated-bg min-h-screen flex items-center justify-center p-4"><body class="animated-bg min-h-screen flex items-center justify-center p-4">
+
+    <div class="slide-in max-w-md w-full">    <div class="slide-in max-w-md w-full">
+
+        <!-- Calculator Container -->        <!-- Calculator Container -->
+
+        <div class="glass-effect rounded-3xl shadow-2xl p-8">        <div class="glass-effect rounded-3xl shadow-2xl p-8">
+
+            <!-- Header -->            <!-- Header -->
+
+            <div class="mb-6 text-center">            <div class="mb-6 text-center">
+
+                <div class="flex items-center justify-center space-x-3 mb-3">                <div class="flex items-center justify-center space-x-3 mb-3">
+
+                    <div class="w-12 h-12 bg-white/30 rounded-xl flex items-center justify-center">                    <div class="w-12 h-12 bg-white/30 rounded-xl flex items-center justify-center">
+
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+
+                        </svg>                        </svg>
+
+                    </div>                    </div>
+
+                    <h1 class="text-3xl font-bold text-white">Calculator</h1>                    <h1 class="text-3xl font-bold text-white">Calculator</h1>
+
+                </div>                </div>
+
+                <p class="text-white/80 text-sm">Student Edition</p>                <p class="text-white/80 text-sm">Student Edition</p>
+
+            </div>            </div>
+
+
+
+            <!-- Display -->            <!-- Display -->
+
+            <div class="mb-6 bg-white/20 backdrop-blur-sm rounded-2xl p-6 border border-white/30">            <div class="mb-6 bg-white/20 backdrop-blur-sm rounded-2xl p-6 border border-white/30">
+
+                <div id="display" class="text-right text-4xl font-bold text-white min-h-[60px] flex items-center justify-end break-all">                <div id="display" class="text-right text-4xl font-bold text-white min-h-[60px] flex items-center justify-end break-all">
+
+                    0                    0
+
+                </div>                </div>
+
+                <div id="history" class="text-right text-sm text-white/60 mt-2 min-h-[20px]">                <div id="history" class="text-right text-sm text-white/60 mt-2 min-h-[20px]">
+
+                    <!-- History will show here -->                    <!-- History will show here -->
+
+                </div>                </div>
+
+            </div>            </div>
+
+
+
+            <!-- Buttons Grid -->            <!-- Buttons Grid -->
+
+            <div class="grid grid-cols-4 gap-3 mb-6">            <div class="grid grid-cols-4 gap-3 mb-6">
+
+                <!-- Row 1 -->                <!-- Row 1 -->
+
+                <button onclick="clearDisplay()" class="button-ripple col-span-2 bg-red-500/80 hover:bg-red-600/90 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">                <button onclick="clearDisplay()" class="button-ripple col-span-2 bg-red-500/80 hover:bg-red-600/90 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">
+
+                    C                    C
+
+                </button>                </button>
+
+                <button onclick="backspace()" class="button-ripple bg-orange-500/80 hover:bg-orange-600/90 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">                <button onclick="backspace()" class="button-ripple bg-orange-500/80 hover:bg-orange-600/90 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">
+
+                    ⌫                    ⌫
+
+                </button>                </button>
+
+                <button onclick="appendOperator('/')" class="button-ripple bg-purple-500/80 hover:bg-purple-600/90 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">                <button onclick="appendOperator('/')" class="button-ripple bg-purple-500/80 hover:bg-purple-600/90 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">
+
+                    ÷                    ÷
+
+                </button>                </button>
+
+
+
+                <!-- Row 2 -->                <!-- Row 2 -->
+
+                <button onclick="appendNumber('7')" class="button-ripple bg-white/30 hover:bg-white/40 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">                <button onclick="appendNumber('7')" class="button-ripple bg-white/30 hover:bg-white/40 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">
+
+                    7                    7
+
+                </button>                </button>
+
+                <button onclick="appendNumber('8')" class="button-ripple bg-white/30 hover:bg-white/40 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">                <button onclick="appendNumber('8')" class="button-ripple bg-white/30 hover:bg-white/40 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">
+
+                    8                    8
+
+                </button>                </button>
+
+                <button onclick="appendNumber('9')" class="button-ripple bg-white/30 hover:bg-white/40 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">                <button onclick="appendNumber('9')" class="button-ripple bg-white/30 hover:bg-white/40 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">
+
+                    9                    9
+
+                </button>                </button>
+
+                <button onclick="appendOperator('*')" class="button-ripple bg-purple-500/80 hover:bg-purple-600/90 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">                <button onclick="appendOperator('*')" class="button-ripple bg-purple-500/80 hover:bg-purple-600/90 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">
+
+                    ×                    ×
+
+                </button>                </button>
+
+
+
+                <!-- Row 3 -->                <!-- Row 3 -->
+
+                <button onclick="appendNumber('4')" class="button-ripple bg-white/30 hover:bg-white/40 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">                <button onclick="appendNumber('4')" class="button-ripple bg-white/30 hover:bg-white/40 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">
+
+                    4                    4
+
+                </button>                </button>
+
+                <button onclick="appendNumber('5')" class="button-ripple bg-white/30 hover:bg-white/40 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">                <button onclick="appendNumber('5')" class="button-ripple bg-white/30 hover:bg-white/40 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">
+
+                    5                    5
+
+                </button>                </button>
+
+                <button onclick="appendNumber('6')" class="button-ripple bg-white/30 hover:bg-white/40 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">                <button onclick="appendNumber('6')" class="button-ripple bg-white/30 hover:bg-white/40 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">
+
+                    6                    6
+
+                </button>                </button>
+
+                <button onclick="appendOperator('-')" class="button-ripple bg-purple-500/80 hover:bg-purple-600/90 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">                <button onclick="appendOperator('-')" class="button-ripple bg-purple-500/80 hover:bg-purple-600/90 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">
+
+                    −                    −
+
+                </button>                </button>
+
+
+
+                <!-- Row 4 -->                <!-- Row 4 -->
+
+                <button onclick="appendNumber('1')" class="button-ripple bg-white/30 hover:bg-white/40 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">                <button onclick="appendNumber('1')" class="button-ripple bg-white/30 hover:bg-white/40 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">
+
+                    1                    1
+
+                </button>                </button>
+
+                <button onclick="appendNumber('2')" class="button-ripple bg-white/30 hover:bg-white/40 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">                <button onclick="appendNumber('2')" class="button-ripple bg-white/30 hover:bg-white/40 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">
+
+                    2                    2
+
+                </button>                </button>
+
+                <button onclick="appendNumber('3')" class="button-ripple bg-white/30 hover:bg-white/40 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">                <button onclick="appendNumber('3')" class="button-ripple bg-white/30 hover:bg-white/40 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">
+
+                    3                    3
+
+                </button>                </button>
+
+                <button onclick="appendOperator('+')" class="button-ripple bg-purple-500/80 hover:bg-purple-600/90 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">                <button onclick="appendOperator('+')" class="button-ripple bg-purple-500/80 hover:bg-purple-600/90 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">
+
+                    +                    +
+
+                </button>                </button>
+
+
+
+                <!-- Row 5 -->                <!-- Row 5 -->
+
+                <button onclick="appendNumber('0')" class="button-ripple col-span-2 bg-white/30 hover:bg-white/40 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">                <button onclick="appendNumber('0')" class="button-ripple col-span-2 bg-white/30 hover:bg-white/40 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">
+
+                    0                    0
+
+                </button>                </button>
+
+                <button onclick="appendDecimal()" class="button-ripple bg-white/30 hover:bg-white/40 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">                <button onclick="appendDecimal()" class="button-ripple bg-white/30 hover:bg-white/40 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">
+
+                    .                    .
+
+                </button>                </button>
+
+                <button onclick="calculate()" class="button-ripple bg-green-500/80 hover:bg-green-600/90 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">                <button onclick="calculate()" class="button-ripple bg-green-500/80 hover:bg-green-600/90 text-white font-bold py-4 rounded-xl transition-all duration-200 hover:scale-105 active:scale-95">
+
+                    =                    =
+
+                </button>                </button>
+
+            </div>            </div>
+
+
+
+            <!-- Navigation Buttons -->            <!-- Navigation Buttons -->
+
+            <div class="flex flex-col space-y-3">            <div class="flex flex-col space-y-3">
+
+                <button onclick="location.href='./index.html'" class="w-full bg-white/30 hover:bg-white/40 text-white font-semibold py-3 rounded-xl transition-all duration-200 hover:scale-105 flex items-center justify-center space-x-2">                <button onclick="location.href='./index.html'" class="w-full bg-white/30 hover:bg-white/40 text-white font-semibold py-3 rounded-xl transition-all duration-200 hover:scale-105 flex items-center justify-center space-x-2">
+
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+
+                    </svg>                    </svg>
+
+                    <span>Back to Dashboard</span>                    <span>Back to Dashboard</span>
+
+                </button>                </button>
+
+                <div class="flex space-x-3">                <div class="flex space-x-3">
+
+                    <button onclick="location.href='./student.html'" class="flex-1 bg-blue-500/60 hover:bg-blue-600/70 text-white font-semibold py-3 rounded-xl transition-all duration-200 hover:scale-105">                    <button onclick="location.href='./student.html'" class="flex-1 bg-blue-500/60 hover:bg-blue-600/70 text-white font-semibold py-3 rounded-xl transition-all duration-200 hover:scale-105">
+
+                        Students                        Students
+
+                    </button>                    </button>
+
+                    <button onclick="logout()" class="flex-1 bg-red-500/60 hover:bg-red-600/70 text-white font-semibold py-3 rounded-xl transition-all duration-200 hover:scale-105">                    <button onclick="logout()" class="flex-1 bg-red-500/60 hover:bg-red-600/70 text-white font-semibold py-3 rounded-xl transition-all duration-200 hover:scale-105">
+
+                        Logout                        Logout
+
+                    </button>                    </button>
+
+                </div>                </div>
+
+            </div>            </div>
+
+
+
+            <!-- History Toggle -->            <!-- History Toggle -->
+
+            <button onclick="toggleHistory()" class="w-full mt-4 text-white/70 hover:text-white text-sm font-medium transition-colors">            <button onclick="toggleHistory()" class="w-full mt-4 text-white/70 hover:text-white text-sm font-medium transition-colors">
+
+                View Calculation History ▼                View Calculation History ▼
+
+            </button>            </button>
+
+
+
+            <!-- History Panel -->            <!-- History Panel -->
+
+            <div id="historyPanel" class="hidden mt-4 bg-white/20 backdrop-blur-sm rounded-2xl p-4 border border-white/30 max-h-48 overflow-y-auto">            <div id="historyPanel" class="hidden mt-4 bg-white/20 backdrop-blur-sm rounded-2xl p-4 border border-white/30 max-h-48 overflow-y-auto">
+
+                <h3 class="text-white font-semibold mb-2">Recent Calculations</h3>                <h3 class="text-white font-semibold mb-2">Recent Calculations</h3>
+
+                <div id="historyList" class="space-y-2 text-white/80 text-sm">                <div id="historyList" class="space-y-2 text-white/80 text-sm">
+
+                    <!-- History items will appear here -->                    <!-- History items will appear here -->
+
+                </div>                </div>
+
+            </div>            </div>
+
+        </div>        </div>
+
+    </div>    </div>
+
+
+
+    <script>    <script>
+
+        let display = document.getElementById('display');        let display = document.getElementById('display');
+
+        let historyDisplay = document.getElementById('history');        let historyDisplay = document.getElementById('history');
+
+        let currentInput = '0';        let currentInput = '0';
+
+        let previousInput = '';        let previousInput = '';
+
+        let operator = null;        let operator = null;
+
+        let waitingForNewInput = false;        let waitingForNewInput = false;
+
+        let calculationHistory = JSON.parse(localStorage.getItem('calculatorHistory') || '[]');        let calculationHistory = JSON.parse(localStorage.getItem('calculatorHistory') || '[]');
+
+
+
+        function updateDisplay() {        function updateDisplay() {
+
+            display.textContent = currentInput;            display.textContent = currentInput;
+
+            if (previousInput && operator) {            if (previousInput && operator) {
+
+                historyDisplay.textContent = `${previousInput} ${getOperatorSymbol(operator)}`;                historyDisplay.textContent = `${previousInput} ${getOperatorSymbol(operator)}`;
+
+            } else {            } else {
+
+                historyDisplay.textContent = '';                historyDisplay.textContent = '';
+
+            }            }
+
+        }        }
+
+
+
+        function getOperatorSymbol(op) {        function getOperatorSymbol(op) {
+
+            const symbols = { '+': '+', '-': '−', '*': '×', '/': '÷' };            const symbols = { '+': '+', '-': '−', '*': '×', '/': '÷' };
+
+            return symbols[op] || op;            return symbols[op] || op;
+
+        }        }
+
+
+
+        function appendNumber(number) {        function appendNumber(number) {
+
+            if (waitingForNewInput) {            if (waitingForNewInput) {
+
+                currentInput = number;                currentInput = number;
+
+                waitingForNewInput = false;                waitingForNewInput = false;
+
+            } else {            } else {
+
+                currentInput = currentInput === '0' ? number : currentInput + number;                currentInput = currentInput === '0' ? number : currentInput + number;
+
+            }            }
+
+            updateDisplay();            updateDisplay();
+
+        }        }
+
+
+
+        function appendDecimal() {        function appendDecimal() {
+
+            if (waitingForNewInput) {            if (waitingForNewInput) {
+
+                currentInput = '0.';                currentInput = '0.';
+
+                waitingForNewInput = false;                waitingForNewInput = false;
+
+            } else if (!currentInput.includes('.')) {            } else if (!currentInput.includes('.')) {
+
+                currentInput += '.';                currentInput += '.';
+
+            }            }
+
+            updateDisplay();            updateDisplay();
+
+        }        }
+
+
+
+        function appendOperator(nextOperator) {        function appendOperator(nextOperator) {
+
+            const inputValue = parseFloat(currentInput);            const inputValue = parseFloat(currentInput);
+
+
+
+            if (operator && !waitingForNewInput) {            if (operator && !waitingForNewInput) {
+
+                calculate();                calculate();
+
+            }            }
+
+
+
+            previousInput = currentInput;            previousInput = currentInput;
+
+            operator = nextOperator;            operator = nextOperator;
+
+            waitingForNewInput = true;            waitingForNewInput = true;
+
+            updateDisplay();            updateDisplay();
+
+        }        }
+
+
+
+        function calculate() {        function calculate() {
+
+            if (operator === null || waitingForNewInput) return;            if (operator === null || waitingForNewInput) return;
+
+
+
+            const prevValue = parseFloat(previousInput);            const prevValue = parseFloat(previousInput);
+
+            const currentValue = parseFloat(currentInput);            const currentValue = parseFloat(currentInput);
+
+            let result = 0;            let result = 0;
+
+
+
+            switch (operator) {            switch (operator) {
+
+                case '+':                case '+':
+
+                    result = prevValue + currentValue;                    result = prevValue + currentValue;
+
+                    break;                    break;
+
+                case '-':                case '-':
+
+                    result = prevValue - currentValue;                    result = prevValue - currentValue;
+
+                    break;                    break;
+
+                case '*':                case '*':
+
+                    result = prevValue * currentValue;                    result = prevValue * currentValue;
+
+                    break;                    break;
+
+                case '/':                case '/':
+
+                    if (currentValue === 0) {                    if (currentValue === 0) {
+
+                        alert('Cannot divide by zero!');                        alert('Cannot divide by zero!');
+
+                        clearDisplay();                        clearDisplay();
+
+                        return;                        return;
+
+                    }                    }
+
+                    result = prevValue / currentValue;                    result = prevValue / currentValue;
+
+                    break;                    break;
+
+                default:                default:
+
+                    return;                    return;
+
+            }            }
+
+
+
+            // Save to history            // Save to history
+
+            const calculation = `${prevValue} ${getOperatorSymbol(operator)} ${currentValue} = ${result}`;            const calculation = `${prevValue} ${getOperatorSymbol(operator)} ${currentValue} = ${result}`;
+
+            saveToHistory(calculation);            saveToHistory(calculation);
+
+
+
+            currentInput = result.toString();            currentInput = result.toString();
+
+            operator = null;            operator = null;
+
+            previousInput = '';            previousInput = '';
+
+            waitingForNewInput = true;            waitingForNewInput = true;
+
+            updateDisplay();            updateDisplay();
+
+        }        }
+
+
+
+        function clearDisplay() {        function clearDisplay() {
+
+            currentInput = '0';            currentInput = '0';
+
+            previousInput = '';            previousInput = '';
+
+            operator = null;            operator = null;
+
+            waitingForNewInput = false;            waitingForNewInput = false;
+
+            updateDisplay();            updateDisplay();
+
+        }        }
+
+
+
+        function backspace() {        function backspace() {
+
+            if (currentInput.length > 1) {            if (currentInput.length > 1) {
+
+                currentInput = currentInput.slice(0, -1);                currentInput = currentInput.slice(0, -1);
+
+            } else {            } else {
+
+                currentInput = '0';                currentInput = '0';
+
+            }            }
+
+            updateDisplay();            updateDisplay();
+
+        }        }
+
+
+
+        function saveToHistory(calculation) {        function saveToHistory(calculation) {
+
+            calculationHistory.unshift({            calculationHistory.unshift({
+
+                calculation: calculation,                calculation: calculation,
+
+                timestamp: new Date().toLocaleString()                timestamp: new Date().toLocaleString()
+
+            });            });
+
+                        
+
+            // Keep only last 20 calculations            // Keep only last 20 calculations
+
+            if (calculationHistory.length > 20) {            if (calculationHistory.length > 20) {
+
+                calculationHistory = calculationHistory.slice(0, 20);                calculationHistory = calculationHistory.slice(0, 20);
+
+            }            }
+
+                        
+
+            localStorage.setItem('calculatorHistory', JSON.stringify(calculationHistory));            localStorage.setItem('calculatorHistory', JSON.stringify(calculationHistory));
+
+            updateHistoryPanel();            updateHistoryPanel();
+
+        }        }
+
+
+
+        function toggleHistory() {        function toggleHistory() {
+
+            const panel = document.getElementById('historyPanel');            const panel = document.getElementById('historyPanel');
+
+            panel.classList.toggle('hidden');            panel.classList.toggle('hidden');
+
+            updateHistoryPanel();            updateHistoryPanel();
+
+        }        }
+
+
+
+        function updateHistoryPanel() {        function updateHistoryPanel() {
+
+            const historyList = document.getElementById('historyList');            const historyList = document.getElementById('historyList');
+
+            if (calculationHistory.length === 0) {            if (calculationHistory.length === 0) {
+
+                historyList.innerHTML = '<p class="text-white/60">No calculations yet</p>';                historyList.innerHTML = '<p class="text-white/60">No calculations yet</p>';
+
+            } else {            } else {
+
+                historyList.innerHTML = calculationHistory.map(item => `                historyList.innerHTML = calculationHistory.map(item => `
+
+                    <div class="bg-white/10 rounded-lg p-2">                    <div class="bg-white/10 rounded-lg p-2">
+
+                        <p class="font-mono">${item.calculation}</p>                        <p class="font-mono">${item.calculation}</p>
+
+                        <p class="text-xs text-white/50">${item.timestamp}</p>                        <p class="text-xs text-white/50">${item.timestamp}</p>
+
+                    </div>                    </div>
+
+                `).join('');                `).join('');
+
+            }            }
+
+        }        }
+
+
+
+        function logout() {        function logout() {
+
+            localStorage.removeItem('studentUser');            localStorage.removeItem('studentUser');
+
+            sessionStorage.removeItem('studentUser');            sessionStorage.removeItem('studentUser');
+
+            window.location.href = './login.html';            window.location.href = './login.html';
+
+        }        }
+
+
+
+        // Check authentication        // Check authentication
+
+        function checkAuth() {        function checkAuth() {
+
+            const userData = localStorage.getItem('studentUser') || sessionStorage.getItem('studentUser');            const userData = localStorage.getItem('studentUser') || sessionStorage.getItem('studentUser');
+
+            if (!userData) {            if (!userData) {
+
+                window.location.href = './login.html';                window.location.href = './login.html';
+
+            }            }
+
+        }        }
+
+
+
+        // Keyboard support        // Keyboard support
+
+        document.addEventListener('keydown', function(e) {        document.addEventListener('keydown', function(e) {
+
+            if (e.key >= '0' && e.key <= '9') {            if (e.key >= '0' && e.key <= '9') {
+
+                appendNumber(e.key);                appendNumber(e.key);
+
+            } else if (e.key === '.') {            } else if (e.key === '.') {
+
+                appendDecimal();                appendDecimal();
+
+            } else if (e.key === '+' || e.key === '-' || e.key === '*' || e.key === '/') {            } else if (e.key === '+' || e.key === '-' || e.key === '*' || e.key === '/') {
+
+                appendOperator(e.key);                appendOperator(e.key);
+
+            } else if (e.key === 'Enter' || e.key === '=') {            } else if (e.key === 'Enter' || e.key === '=') {
+
+                calculate();                calculate();
+
+            } else if (e.key === 'Backspace') {            } else if (e.key === 'Backspace') {
+
+                backspace();                backspace();
+
+            } else if (e.key === 'Escape') {            } else if (e.key === 'Escape') {
+
+                clearDisplay();                clearDisplay();
+
+            }            }
+
+        });        });
+
+
+
+        // Initialize on load        // Initialize on load
+
+        window.addEventListener('load', function() {        window.addEventListener('load', function() {
+
+            checkAuth();            checkAuth();
+
+            updateDisplay();            updateDisplay();
+
+        });        });
+
+    </script>    </script>
+
+</body></body>
+
+</html></html>
+
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator-container">
+        <h1>Student Calculator</h1>
+        <div class="display" id="display">0</div>
+        
+        <div class="buttons">
+            <button class="clear" onclick="clearDisplay()">C</button>
+            <button class="back" onclick="backspace()">⌫</button>
+            <button class="operator" onclick="appendOperator('/')">/</button>
+            <button class="operator" onclick="appendOperator('*')">×</button>
+
+            <button class="number" onclick="appendNumber('7')">7</button>
+            <button class="number" onclick="appendNumber('8')">8</button>
+            <button class="number" onclick="appendNumber('9')">9</button>
+            <button class="operator" onclick="appendOperator('-')">-</button>
+
+            <button class="number" onclick="appendNumber('4')">4</button>
+            <button class="number" onclick="appendNumber('5')">5</button>
+            <button class="number" onclick="appendNumber('6')">6</button>
+            <button class="operator" onclick="appendOperator('+')">+</button>
+
+            <button class="number" onclick="appendNumber('1')">1</button>
+            <button class="number" onclick="appendNumber('2')">2</button>
+            <button class="number" onclick="appendNumber('3')">3</button>
+            <button class="equals" onclick="calculate()" rowspan="2">=</button>
+
+            <button class="number" onclick="appendNumber('0')" style="grid-column: span 2;">0</button>
+            <button class="decimal" onclick="appendDecimal()">.</button>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="nav-btn" onclick="location.href='./student.html'">← Back to Students</button>
+            <button class="nav-btn" onclick="location.href='./login.html'">Logout</button>
+        </div>
+    </div>
+
+    <script>
+        let display = document.getElementById('display');
+        let currentInput = '0';
+        let previousInput = '';
+        let operator = null;
+        let waitingForNewInput = false;
+
+        function updateDisplay() {
+            display.textContent = currentInput;
+        }
+
+        function appendNumber(number) {
+            if (waitingForNewInput) {
+                currentInput = number;
+                waitingForNewInput = false;
+            } else {
+                currentInput = currentInput === '0' ? number : currentInput + number;
+            }
+            updateDisplay();
+        }
+
+        function appendDecimal() {
+            if (waitingForNewInput) {
+                currentInput = '0.';
+                waitingForNewInput = false;
+            } else if (!currentInput.includes('.')) {
+                currentInput += '.';
+            }
+            updateDisplay();
+        }
+
+        function appendOperator(nextOperator) {
+            const inputValue = parseFloat(currentInput);
+
+            if (operator && !waitingForNewInput) {
+                calculate();
+            }
+
+            previousInput = currentInput;
+            operator = nextOperator;
+            waitingForNewInput = true;
+        }
+
+        function calculate() {
+            if (operator === null || waitingForNewInput) return;
+
+            const prevValue = parseFloat(previousInput);
+            const currentValue = parseFloat(currentInput);
+            let result = 0;
+
+            switch (operator) {
+                case '+':
+                    result = prevValue + currentValue;
+                    break;
+                case '-':
+                    result = prevValue - currentValue;
+                    break;
+                case '*':
+                    result = prevValue * currentValue;
+                    break;
+                case '/':
+                    result = prevValue / currentValue;
+                    break;
+                default:
+                    return;
+            }
+
+            currentInput = result.toString();
+            operator = null;
+            waitingForNewInput = true;
+            updateDisplay();
+        }
+
+        function clearDisplay() {
+            currentInput = '0';
+            previousInput = '';
+            operator = null;
+            waitingForNewInput = false;
+            updateDisplay();
+        }
+
+        function backspace() {
+            if (currentInput.length > 1) {
+                currentInput = currentInput.slice(0, -1);
+            } else {
+                currentInput = '0';
+            }
+            updateDisplay();
+        }
+
+        updateDisplay();
+    </script>
+</body>
+</html>
